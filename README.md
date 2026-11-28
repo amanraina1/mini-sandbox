@@ -1,4 +1,4 @@
-# mini-e2b
+# mini-sandbox
 
 A monorepo project for building and managing sandbox environments with support for Docker executor.
 
@@ -20,7 +20,7 @@ This Turborepo monorepo includes:
 ### Prerequisites
 
 - **Node.js** >= 18
-- **pnpm** >= 9.0.0 (package manager)
+- **npm** >= 11.19.0 (package manager)
 - **PostgreSQL** database
 - **Docker** (required for running sandboxes)
 
@@ -79,7 +79,6 @@ Create a `.env` file in `apps/server/`:
 PORT=3000
 FRONTEND_URL=http://localhost:5173
 DATABASE_URL="postgresql://username:password@localhost:5432/sandbox_db?schema=public"
-# Executor type: "docker"
 SANDBOX_PROVIDER="docker"
 ```
 
@@ -102,7 +101,7 @@ VITE_API_BASE_URL=http://localhost:3000
 | `PORT` | server | Server port | `3000` |
 | `FRONTEND_URL` | server | Frontend URL for CORS | `http://localhost:5173` |
 | `VITE_API_BASE_URL` | web | Backend API URL | `http://localhost:3000` |
-| `EXECUTOR` | server | Executor type (`docker`) | `docker` |
+| `SANDBOX_PROVIDER` | server | Sandbox provider (`docker`) | `docker` |
 
 ### Database Setup
 
@@ -195,11 +194,11 @@ turbo dev
 2. **Adding Dependencies**
    ```bash
    # Root dependency (shared across apps)
-   npm run -w <package>
-   
-   # App-specific dependency
-   npm --filter server add <package>
-   npm --filter web add <package>
+    npm install -W <package>
+
+    # App-specific dependency
+    npm install <package> --workspace=server
+    npm install <package> --workspace=web
    ```
 
 ## 🐳 Docker Support
@@ -220,7 +219,7 @@ docker ps
 - **Backend**: Express.js, TypeScript, Prisma, Dockerode
 - **Database**: PostgreSQL
 - **Monorepo**: Turborepo
-- **Package Manager**: pnpm
+- **Package Manager**: npm
 
 ## 🚨 Troubleshooting
 
