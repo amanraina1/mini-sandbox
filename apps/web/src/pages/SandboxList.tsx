@@ -21,101 +21,51 @@ export default function SandboxList() {
   );
 
   // Fetch sandboxes
-  // const {
-  //   data: sandboxesData,
-  //   isLoading,
-  //   error,
-  // } = useQuery({
-  //   queryKey: ["sandboxes"],
-  //   queryFn: () => {
-  //     console.log("[QUERY] Fetching sandboxes...");
-  //     const result = apiClient.getSandboxes();
-  //     result
-  //       .then((data) => {
-  //         console.log("[QUERY] Sandboxes fetched successfully:", data);
-  //       })
-  //       .catch((err) => {
-  //         console.error("[QUERY] Fetch failed:", err);
-  //       });
-  //     return result;
-  //   },
-  // });
-
-  async function getSandboxes() {
-    try{
-      const data = await apiClient.getSandboxes();
-      console.log("[QUERY] Sandboxes fetched successfully:", data);
-      return data;
-    } catch(err) {
-      console.error("[QUERY] Fetch failed:", err);
-    }
-  }
-  const {
-    data: sandboxesData,
-    error,
-    isLoading
-  } = useQuery({
+  const { data: sandboxesData, isLoading, error } = useQuery({
     queryKey: ["sandboxes"],
-    queryFn: getSandboxes
-  })
-
-  function inValidateQueries(key: string) {
-    queryClient.invalidateQueries({queryKey: [key]})
-  }
-
-  async function createSandbox() {
-    try{
-      const result = await apiClient.createSandbox()
+    queryFn: () => {
+      console.log("[QUERY] Fetching sandboxes...");
+      const result = apiClient.getSandboxes();
+      result
+        .then((data) => {
+          console.log("[QUERY] Sandboxes fetched successfully:", data);
+        })
+        .catch((err) => {
+          console.error("[QUERY] Fetch failed:", err);
+        });
       return result;
-    } catch(err) {
-      console.error("[MUTATION] Create Sandbox mutation failed:", err);
-    }
-  }
-  const createSandboxMutation = useMutation({
-    mutationFn: createSandbox,
-    onSuccess: () => inValidateQueries("sandboxes")
-  })
+    },
+  });
 
   // Create sandbox mutation
-  // const createSandboxMutation = useMutation({
-  //   mutationFn: () => apiClient.createSandbox(),
-  //   onSuccess: () => {
-  //     queryClient.invalidateQueries({ queryKey: ["sandboxes"] });
-  //   },
-  // });
-
-  async function deleteSandbox(sandboxId: string) {
-    try {
-      setDeletingSandboxId(sandboxId)
-      const result = await apiClient.deleteSandbox(sandboxId)
-      return result
-    } catch(err) {}
-  }
-  const deleteSandboxMutation = useMutation({
-    mutationFn: (sandboxId: string) => deleteSandbox(sandboxId)
-  })
+  const createSandboxMutation = useMutation({
+    mutationFn: () => apiClient.createSandbox(),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["sandboxes"] });
+    },
+  });
 
   // Delete sandbox mutation
-  // const deleteSandboxMutation = useMutation({
-  //   mutationFn: (sandboxId: string) => {
-  //     console.log("[DELETE] Starting deletion for sandboxId:", sandboxId);
-  //     setDeletingSandboxId(sandboxId);
-  //     return apiClient.deleteSandbox(sandboxId);
-  //   },
-  //   onSuccess: (data) => {
-  //     console.log("[DELETE] Deletion successful:", data);
-  //     console.log("[DELETE] Invalidating queries...");
-  //     // Invalidate all sandbox-related queries
-  //     queryClient.invalidateQueries({ queryKey: ["sandboxes"] });
-  //     queryClient.invalidateQueries({ queryKey: ["sandbox"] });
-  //     console.log("[DELETE] Queries invalidated");
-  //     setDeletingSandboxId(null);
-  //   },
-  //   onError: (error) => {
-  //     console.error("[DELETE] Deletion failed:", error);
-  //     setDeletingSandboxId(null);
-  //   },
-  // });
+  const deleteSandboxMutation = useMutation({
+    mutationFn: (sandboxId: string) => {
+      console.log("[DELETE] Starting deletion for sandboxId:", sandboxId);
+      setDeletingSandboxId(sandboxId);
+      return apiClient.deleteSandbox(sandboxId);
+    },
+    onSuccess: (data) => {
+      console.log("[DELETE] Deletion successful:", data);
+      console.log("[DELETE] Invalidating queries...");
+      // Invalidate all sandbox-related queries
+      queryClient.invalidateQueries({ queryKey: ["sandboxes"] });
+      queryClient.invalidateQueries({ queryKey: ["sandbox"] });
+      console.log("[DELETE] Queries invalidated");
+      setDeletingSandboxId(null);
+    },
+    onError: (error) => {
+      console.error("[DELETE] Deletion failed:", error);
+      setDeletingSandboxId(null);
+    },
+  });
 
   // Track when sandboxes data changes
   useEffect(() => {

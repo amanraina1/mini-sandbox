@@ -74,15 +74,15 @@ export class SandboxController {
 
             console.log(`[REPL START] REPL started successfully with sessionId: ${sessionId}`);
 
-            res.json({ message: "Started the REPL successfully", success: true });
+            res.json({ message: "Started the REPL successfully", success: true, sessionId });
 
         } catch (err) {
 
             console.error(`[REPL START] ERROR:`, err);
             res.status(400).json({
-            err: err instanceof Error ? err.message : err,
-            success: false,
-            message: "Failed to start REPL",
+                err: err instanceof Error ? err.message : err,
+                success: false,
+                message: "Failed to start REPL",
             });
         }
     };

@@ -18,25 +18,25 @@ router.get('/', sandboxController.getContainers);
 router.post('/', sandboxController.createContainer);
 
 // delete a sandbox
-router.delete('/:id', sandboxController.deleteContainer);
+router.delete('/', sandboxController.deleteContainer);
 
 // start a repl
-router.post('sandbox/:id/repl/start', sandboxController.startRepl);
+router.post('/:id/repl/start', sandboxController.startRepl);
 
 // stop a repl
-router.delete('sandbox/repl/:sessionId', sandboxController.stopRepl);
+router.delete('/repl/:sessionId', sandboxController.stopRepl);
 
 // write to a repl
-router.post('sandbox/repl/:sessionId/input', sandboxController.writeToRepl);
+router.post('/repl/:sessionId/input', sandboxController.writeToRepl);
 
 // SSE preflight request
-router.options("/sandbox/repl/:sessionId/stream", (req, res) => {
+router.options("/repl/:sessionId/stream", (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.status(200).end();
 });
 
-router.get("/sandbox/repl/:sessionId/stream", sandboxController.getEmitter)
+router.get("/repl/:sessionId/stream", sandboxController.getEmitter)
 
 export default router;

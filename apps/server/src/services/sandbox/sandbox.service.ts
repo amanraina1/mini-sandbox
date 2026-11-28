@@ -22,7 +22,14 @@ export class SandboxService {
 
     async getContainers() {
 
-        let containers = await prisma.sandbox.findMany()
+        let containers = await prisma.sandbox.findMany({
+            where: {
+                status: "active"
+            },
+            orderBy: {
+                createdAt: "desc"
+            }
+        })
 
         return containers;
     }
@@ -54,17 +61,18 @@ export class SandboxService {
 
     async startRepl(sandboxId: string) {
 
-        const sandboxExists = await prisma.sandbox.findFirst({
+        const sandbox = await prisma.sandbox.findFirst({
             where: {
-                id: sandboxId
+                id: sandboxId,
+                status: "active"
             }
         });
 
-        if(!sandboxExists) {
+        if(!sandbox) {
             throw new NotFoundError("Sandbox with this id doesn't exists")
         }
 
-        const sessionId = await this.provider.startRepl(sandboxId)
+        const sessionId = await this.provider.startRepl(sandbox.containerId)
 
         return sessionId;
     }
