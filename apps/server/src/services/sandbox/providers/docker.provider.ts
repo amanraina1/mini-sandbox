@@ -23,7 +23,10 @@ export class DockerProvider implements SandboxProvider {
 
         if(!imageExists) {
             console.log("Pulling latest ubuntu image. Please wait....")
-            await this.docker.pull(imageName)
+            const stream = await this.docker.pull("node:latest");
+            await new Promise<void>((resolve, reject) => {
+                this.docker.modem.followProgress(stream, (err) => (err ? reject(err) : resolve()));
+            });
             console.log("Image pulled successfully")
         }
 
@@ -32,6 +35,10 @@ export class DockerProvider implements SandboxProvider {
             Cmd: ["/bin/sh"],
             OpenStdin: true,
             Tty: true,
+            HostConfig: {
+                Memory: 512 * 1024 * 1024, // 512MB safety cap
+                NanoCpus: 500_000_000,     // 0.5 vCPU
+            },
             WorkingDir: "/workspace",
             AttachStdin: true,
             AttachStdout: true,
