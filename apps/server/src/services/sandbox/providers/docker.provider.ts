@@ -18,19 +18,21 @@ export class DockerProvider implements SandboxProvider {
     async createContainer(): Promise<string> {
         
         const images = await this.docker.listImages();
-        const imageExists = images.some(img => img.RepoTags && img.RepoTags.includes("node:latest"));
+        const imageName = "ubuntu:latest"
+        const imageExists = images.some(img => img.RepoTags && img.RepoTags.includes(imageName));
 
         if(!imageExists) {
             console.log("Pulling latest ubuntu image. Please wait....")
-            await this.docker.pull("node:latest")
+            await this.docker.pull(imageName)
             console.log("Image pulled successfully")
         }
 
         const container = await this.docker.createContainer({
-            Image: "node:latest",
+            Image: imageName,
             Cmd: ["/bin/sh"],
             OpenStdin: true,
             Tty: true,
+            WorkingDir: "/workspace",
             AttachStdin: true,
             AttachStdout: true,
             AttachStderr: true
