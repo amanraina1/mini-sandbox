@@ -1,0 +1,11 @@
+1. Show active resource limits (which should be: 512 MB RAM | 0.5v CPU)
+node -e "const fs=require('fs'),os=require('os'); const mem=Math.round(fs.readFileSync('/sys/fs/cgroup/memory.max','utf8')/1048576); const [q,p]=fs.readFileSync('/sys/fs/cgroup/cpu.max','utf8').trim().split(' '); console.log('\n\x1b[36m[Container]\x1b[0m',os.hostname(),'\n\x1b[36m[Limits]   \x1b[0m',mem+' MB RAM | '+(q/p)+' vCPU\n\x1b[36m[Runtime]  \x1b[0m Node',process.version,'\n\x1b[32m[Status]    Isolated sandbox active.\x1b[0m\n')"
+
+2. Prove that you are inside an isolated container
+Start by showing that the terminal is running inside an ephemeral Linux container rather than your host machine:
+
+3. Create and run the script
+printf 'const nums = [1, 2, 3, 4, 5];\nconsole.log("Sum:", nums.reduce((a, b) => a + b, 0));\n' > app.js && node app.js
+
+4. Show crash / memory-limit protection
+node -e "const a = []; while(true) a.push(new Array(1e6).fill('*'));"
