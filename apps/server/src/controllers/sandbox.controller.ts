@@ -27,10 +27,10 @@ export class SandboxController {
 
             res.json({ message: "Created new container", success: true, sandboxId });
 
-        } catch (err) {
+        } catch (error) {
 
-            console.error("[SERVER CREATE] ERROR:", err);
-            res.status(500).json({ message: "Faced error in server", success: false, err });
+            console.error("[SERVER CREATE] ERROR:", error);
+            res.status(500).json({ message: "Faced error in server", success: false, error });
         }
     };
 

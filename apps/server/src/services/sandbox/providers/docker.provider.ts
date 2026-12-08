@@ -1,6 +1,6 @@
 import Docker from "dockerode"
 import { EventEmitter } from "events";
-import { SandboxProvider, StartReplInterface } from "../interfaces/sandbox.interface.ts";
+import { SandboxProvider } from "../interfaces/sandbox.interface.ts";
 
 export class DockerProvider implements SandboxProvider {
 
